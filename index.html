@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Print&Service — Типография в Астане</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #111111;
+    --accent: #00c3ff;
+    --accent-dark: #0099cc;
+    --bg: #f8f8f8;
+    --white: #ffffff;
+    --gray: #888;
+    --card-bg: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Manrope', sans-serif;
+    background: var(--bg);
+    color: var(--black);
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─────────────────────────────────── */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    padding: 0 5%;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.6rem;
+    letter-spacing: 0.04em;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .logo span { color: var(--accent); }
+
+  nav { display: flex; gap: 2rem; align-items: center; }
+  nav a {
+    text-decoration: none;
+    color: var(--black);
+    font-size: 0.875rem;
+    font-weight: 500;
+    opacity: 0.7;
+    transition: opacity 0.2s;
+  }
+  nav a:hover { opacity: 1; }
+
+  .btn-wa-header {
+    background: var(--accent);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.82rem;
+    padding: 0.5rem 1.1rem;
+    border-radius: 50px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-wa-header:hover { background: var(--accent-dark); color: #fff; transform: translateY(-1px); }
+
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .burger span { width: 22px; height: 2px; background: var(--black); border-radius: 2px; transition: all 0.3s; }
+
+  /* ─── HERO ───────────────────────────────────── */
+  #hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 60%, #0f3460 100%);
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 120px 5% 80px;
+  }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 50%, rgba(0,195,255,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(0,195,255,0.06) 0%, transparent 60%);
+  }
+
+  /* Grid lines decoration */
+  #hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,195,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,195,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 680px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,195,255,0.15);
+    border: 1px solid rgba(0,195,255,0.3);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s 0.2s ease forwards;
+  }
+
+  .hero-badge::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.4s ease forwards;
+  }
+
+  .hero-title .accent { color: var(--accent); }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    color: rgba(255,255,255,0.65);
+    font-weight: 400;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s ease forwards;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.8s ease forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+    border: 2px solid var(--accent);
+  }
+  .btn-primary:hover { background: transparent; color: var(--accent); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,195,255,0.3); }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 0.9rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    border: 2px solid rgba(255,255,255,0.25);
+    transition: all 0.25s;
+  }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+
+  /* Stats row */
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 3.5rem;
+    opacity: 0;
+    animation: fadeUp 0.7s 1s ease forwards;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── SECTION BASE ────────────────────────────── */
+  section { padding: 100px 5%; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    line-height: 1;
+    color: var(--black);
+    margin-bottom: 1rem;
+  }
+  .section-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    max-width: 540px;
+    line-height: 1.6;
+  }
+  .section-head { margin-bottom: 3.5rem; }
+
+  /* reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── ADVANTAGES ──────────────────────────────── */
+  #advantages { background: var(--white); }
+
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: #e8e8e8;
+    border: 1.5px solid #e8e8e8;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+
+  .adv-card {
+    background: var(--white);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+  }
+  .adv-card:hover { background: #f8fbff; }
+  .adv-icon {
+    font-size: 2rem;
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+  .adv-title {
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+    color: var(--black);
+  }
+  .adv-desc { font-size: 0.875rem; color: var(--gray); line-height: 1.5; }
+
+  /* ─── SERVICES ────────────────────────────────── */
+  #services { background: var(--bg); }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 2rem;
+    border: 1.5px solid transparent;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { border-color: rgba(0,195,255,0.2); transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .srv-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .srv-name { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.02em; margin-bottom: 0.5rem; }
+  .srv-desc { font-size: 0.875rem; color: var(--gray); line-height: 1.6; margin-bottom: 1.5rem; }
+  .btn-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: 0.82rem;
+    font-weight: 600;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-order:hover { background: var(--accent); color: #000; }
+
+  /* ─── GALLERY ─────────────────────────────────── */
+  #portfolio { background: var(--black); }
+  #portfolio .section-title { color: var(--white); }
+  #portfolio .section-sub { color: rgba(255,255,255,0.5); }
+  #portfolio .section-label { color: var(--accent); }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+  }
+
+  .gallery-item {
+    aspect-ratio: 4/3;
+    background: #1e1e1e;
+    border-radius: 10px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.25s;
+  }
+  .gallery-item:hover { transform: scale(1.02); }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* Placeholder visuals for gallery */
+  .gallery-item:nth-child(1) { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+  .gallery-item:nth-child(2) { background: linear-gradient(135deg, #0f3460, #533483); }
+  .gallery-item:nth-child(3) { background: linear-gradient(135deg, #1b1b2f, #2c2c54); }
+  .gallery-item:nth-child(4) { background: linear-gradient(135deg, #16213e, #0f3460); }
+  .gallery-item:nth-child(5) { background: linear-gradient(135deg, #1a1a2e, #533483); }
+  .gallery-item:nth-child(6) { background: linear-gradient(135deg, #2c2c54, #1b1b2f); }
+
+  .gallery-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.15);
+    font-size: 2.5rem;
+    gap: 0.5rem;
+  }
+  .gallery-placeholder span { font-size: 0.7rem; font-family: 'Manrope'; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,195,255,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.25s;
+    backdrop-filter: blur(2px);
+  }
+  .gallery-overlay svg { width: 36px; height: 36px; fill: var(--white); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-inner {
+    background: #1a1a1a;
+    border-radius: 16px;
+    width: min(500px, 90vw);
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.3);
+    font-size: 1rem;
+    font-family: 'Manrope';
+  }
+
+  /* ─── PRICES ──────────────────────────────────── */
+  #prices { background: var(--white); }
+
+  .prices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .price-card {
+    background: var(--bg);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .price-card:hover { border-color: var(--accent); background: #f0fbff; }
+  .price-product { font-weight: 600; font-size: 0.95rem; }
+  .price-from { font-size: 0.75rem; color: var(--gray); }
+  .price-amount { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--accent); letter-spacing: 0.02em; }
+  .price-unit { font-size: 0.75rem; color: var(--gray); }
+
+  /* ─── REVIEWS ─────────────────────────────────── */
+  #reviews { background: var(--bg); }
+
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .review-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.8rem;
+    border: 1.5px solid #eee;
+    transition: box-shadow 0.25s;
+  }
+  .review-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.07); }
+  .review-stars { color: #f59e0b; font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+  .review-text { font-size: 0.9rem; color: #444; line-height: 1.65; margin-bottom: 1.2rem; font-style: italic; }
+  .review-author { font-weight: 700; font-size: 0.875rem; }
+
+  /* ─── ABOUT ───────────────────────────────────── */
+  #about { background: var(--white); }
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .about-visual {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--black) 0%, #1a1a2e 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: rgba(255,255,255,0.05);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-visual::after {
+    content: 'P&S';
+    position: absolute;
+    font-size: 8rem;
+    color: rgba(0,195,255,0.08);
+    letter-spacing: -0.02em;
+  }
+  .about-years {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    background: rgba(0,195,255,0.12);
+    border: 1px solid rgba(0,195,255,0.2);
+    border-radius: 12px;
+    padding: 1rem;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .about-years-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--accent); line-height: 1; }
+  .about-years-label { font-size: 0.85rem; color: rgba(255,255,255,0.7); line-height: 1.4; }
+
+  .about-text p { color: #555; font-size: 0.95rem; line-height: 1.8; margin-bottom: 1rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+
+  /* ─── CONTACTS ────────────────────────────────── */
+  #contacts {
+    background: var(--black);
+    color: var(--white);
+  }
+  #contacts .section-title { color: var(--white); }
+  #contacts .section-sub { color: rgba(255,255,255,0.5); }
+
+  .contacts-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.8rem;
+  }
+  .contact-icon { font-size: 1.4rem; margin-top: 0.1rem; }
+  .contact-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); font-weight: 600; margin-bottom: 0.3rem; }
+  .contact-value { font-size: 1rem; color: rgba(255,255,255,0.85); }
+  .contact-value a { color: inherit; text-decoration: none; }
+  .contact-value a:hover { color: var(--accent); }
+
+  .contact-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .btn-contact-call {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--white);
+    color: var(--black);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 1rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-contact-call:hover { background: var(--accent); color: #000; }
+
+  .btn-contact-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: #25D366;
+    color: var(--white);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 1rem 1.8rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: all 0.25s;
+  }
+  .btn-contact-wa:hover { background: #1fad52; transform: translateY(-2px); }
+
+  /* ─── FOOTER ──────────────────────────────────── */
+  footer {
+    background: #0a0a0a;
+    padding: 2rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    color: rgba(255,255,255,0.6);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: rgba(255,255,255,0.4); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ─── FLOATING BUTTONS ────────────────────────── */
+  .float-wa {
+    position: fixed;
+    bottom: 5rem;
+    right: 1.5rem;
+    z-index: 90;
+    background: #25D366;
+    color: var(--white);
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,0.45);
+    animation: floatPulse 3s ease-in-out infinite;
+    transition: transform 0.2s;
+  }
+  .float-wa:hover { transform: scale(1.1); }
+
+  .scroll-top {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 90;
+    background: var(--accent);
+    color: #000;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    box-shadow: 0 4px 16px rgba(0,195,255,0.4);
+    transition: all 0.25s;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .scroll-top.show { opacity: 1; pointer-events: all; }
+  .scroll-top:hover { background: var(--accent-dark); transform: translateY(-2px); }
+
+  @keyframes floatPulse {
+    0%,100% { box-shadow: 0 4px 20px rgba(37,211,102,0.45); }
+    50% { box-shadow: 0 4px 36px rgba(37,211,102,0.7); }
+  }
+
+  /* ─── MOBILE NAV ──────────────────────────────── */
+  .mobile-nav {
+    display: none;
+    position: fixed;
+    top: 64px; left: 0; right: 0;
+    background: rgba(255,255,255,0.97);
+    backdrop-filter: blur(12px);
+    flex-direction: column;
+    padding: 1.5rem 5%;
+    gap: 1.2rem;
+    z-index: 99;
+    border-bottom: 1px solid #eee;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a {
+    color: var(--black);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .mobile-nav .btn-wa-header { text-align: center; margin-top: 0.5rem; }
+
+  /* ─── RESPONSIVE ──────────────────────────────── */
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .btn-wa-header:not(.mobile-nav .btn-wa-header) { display: none; }
+    .burger { display: flex; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    .contacts-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 70px 5%; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { gap: 1.5rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <a href="#" class="logo">Print<span>&</span>Service</a>
+  <nav>
+    <a href="#services">Услуги</a>
+    <a href="#portfolio">Работы</a>
+    <a href="#about">О нас</a>
+    <a href="#contacts">Контакты</a>
+    <a href="https://wa.me/77765482877" target="_blank" class="btn-wa-header">💬 WhatsApp</a>
+  </nav>
+  <div class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="toggleMenu()">Услуги</a>
+  <a href="#portfolio" onclick="toggleMenu()">Работы</a>
+  <a href="#about" onclick="toggleMenu()">О нас</a>
+  <a href="#contacts" onclick="toggleMenu()">Контакты</a>
+  <a href="https://wa.me/77765482877" target="_blank" class="btn-wa-header">💬 Написать в WhatsApp</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">📍 Типография в Астане</div>
+    <h1 class="hero-title">
+      Печать<br><span class="accent">быстро</span><br>и качественно
+    </h1>
+    <p class="hero-sub">Визитки, баннеры, книги, сувениры —<br>выполним от 1 дня по доступным ценам</p>
+    <div class="hero-btns">
+      <a href="tel:+77765482877" class="btn-primary">📞 Позвонить</a>
+      <a href="https://wa.me/77765482877" target="_blank" class="btn-outline">💬 Написать в WhatsApp</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-label">лет опыта</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">клиентов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1 день</div>
+        <div class="stat-label">срок от</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="section-head reveal">
+    <div class="section-label">Почему мы</div>
+    <h2 class="section-title">Наши преимущества</h2>
+    <p class="section-sub">Мы работаем для тех, кому важно качество и скорость</p>
+  </div>
+  <div class="adv-grid reveal">
+    <div class="adv-card">
+      <span class="adv-icon">⚡</span>
+      <div class="adv-title">Срок от 1 дня</div>
+      <div class="adv-desc">Срочные заказы выполняем в день обращения. Готово вовремя — всегда.</div>
+    </div>
+    <div class="adv-card">
+      <span class="adv-icon">💰</span>
+      <div class="adv-title">Доступные цены</div>
+      <div class="adv-desc">Прозрачное ценообразование без скрытых платежей. Работаем с любым бюджетом.</div>
+    </div>
+    <div class="adv-card">
+      <span class="adv-icon">📦</span>
+      <div class="adv-title">Любые тиражи</div>
+      <div class="adv-desc">От 1 экземпляра до массовых тиражей — справляемся с любым объёмом.</div>
+    </div>
+    <div class="adv-card">
+      <span class="adv-icon">🎨</span>
+      <div class="adv-title">Дизайн под ключ</div>
+      <div class="adv-desc">Разработаем дизайн с нуля или доработаем ваш макет. Всё в одном месте.</div>
+    </div>
+    <div class="adv-card">
+      <span class="adv-icon">📅</span>
+      <div class="adv-title">Без выходных</div>
+      <div class="adv-desc">Работаем каждый день. Принимаем заказы в любое удобное для вас время.</div>
+    </div>
+    <div class="adv-card">
+      <span class="adv-icon">🏆</span>
+      <div class="adv-title">Опыт 10+ лет</div>
+      <div class="adv-desc">Сотни довольных клиентов и тысячи выполненных проектов за плечами.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head reveal">
+    <div class="section-label">Что мы делаем</div>
+    <h2 class="section-title">Наши услуги</h2>
+    <p class="section-sub">Всё для вашей печатной продукции — от идеи до готового изделия</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="srv-icon">🪪</span>
+      <div class="srv-name">Визитки</div>
+      <p class="srv-desc">Стандартные, матовые, глянцевые, ламинированные. Быстро и аккуратно.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать визитки" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="srv-icon">🪟</span>
+      <div class="srv-name">Баннеры</div>
+      <p class="srv-desc">Уличные, интерьерные, любых размеров. Печать на баннерной ткани и пвх.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать баннер" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="srv-icon">📚</span>
+      <div class="srv-name">Книги</div>
+      <p class="srv-desc">Брошюры, каталоги, журналы — мягкий и твёрдый переплёт на выбор.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать книгу/брошюру" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="srv-icon">🎁</span>
+      <div class="srv-name">Сувениры</div>
+      <p class="srv-desc">Кружки, футболки, блокноты, ручки — корпоративные подарки с логотипом.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать сувениры" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="srv-icon">📄</span>
+      <div class="srv-name">Листовки</div>
+      <p class="srv-desc">Флаеры, буклеты, листовки для рекламных акций и промо-кампаний.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать листовки" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+    <div class="service-card reveal">
+      <span class="srv-icon">✏️</span>
+      <div class="srv-name">Дизайн</div>
+      <p class="srv-desc">Разработка макетов, логотипов, фирменного стиля от профессиональных дизайнеров.</p>
+      <a href="https://wa.me/77765482877?text=Хочу заказать дизайн" target="_blank" class="btn-order">Заказать →</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <div class="section-head reveal">
+    <div class="section-label">Наши работы</div>
+    <h2 class="section-title">Примеры работ</h2>
+    <p class="section-sub">Реальные проекты, которыми мы гордимся</p>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">🪪<span>Визитки</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">🪟<span>Баннеры</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">📚<span>Брошюры</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">🎁<span>Сувениры</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">📄<span>Листовки</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+    <div class="gallery-item" onclick="openLightbox(this)">
+      <div class="gallery-placeholder">✏️<span>Дизайн</span></div>
+      <div class="gallery-overlay"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+    </div>
+  </div>
+  <p style="color:rgba(255,255,255,0.35); font-size:0.8rem; margin-top:1rem; text-align:center;">* Замените блоки галереи реальными фотографиями ваших работ</p>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-inner">📸 Ваше фото работы</div>
+</div>
+
+<!-- PRICES -->
+<section id="prices">
+  <div class="section-head reveal">
+    <div class="section-label">Стоимость</div>
+    <h2 class="section-title">Примерные цены</h2>
+    <p class="section-sub">Ориентировочные цены — точную стоимость уточняйте при заказе</p>
+  </div>
+  <div class="prices-grid reveal">
+    <div class="price-card">
+      <div class="price-product">Визитки</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">5 000</div>
+      <div class="price-unit">тг / 100 шт.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-product">Баннеры</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">8 000</div>
+      <div class="price-unit">тг / м²</div>
+    </div>
+    <div class="price-card">
+      <div class="price-product">Листовки</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">3 000</div>
+      <div class="price-unit">тг / 100 шт.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-product">Брошюры</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">1 500</div>
+      <div class="price-unit">тг / шт.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-product">Сувениры</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">2 500</div>
+      <div class="price-unit">тг / шт.</div>
+    </div>
+    <div class="price-card">
+      <div class="price-product">Дизайн</div>
+      <div class="price-from">от</div>
+      <div class="price-amount">5 000</div>
+      <div class="price-unit">тг / макет</div>
+    </div>
+  </div>
+  <p style="font-size:0.82rem; color:var(--gray); margin-top:1.5rem;">Для точного расчёта стоимости — <a href="https://wa.me/77765482877" target="_blank" style="color:var(--accent); text-decoration:none; font-weight:600;">напишите нам в WhatsApp</a></p>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-head reveal">
+    <div class="section-label">Отзывы</div>
+    <h2 class="section-title">Что говорят клиенты</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Заказывала визитки — получила быстро, качество отличное. Менеджер помог с дизайном. Буду заказывать ещё!»</p>
+      <div class="review-author">Айгерим К.</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Печатаем здесь баннеры для нашей компании уже 3 года. Никогда не подводят — ни по срокам, ни по качеству.»</p>
+      <div class="review-author">Серик М., ТОО "АлтынТрейд"</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Срочно нужны были буклеты для выставки. Выполнили за 1 день. Выглядело очень профессионально!»</p>
+      <div class="review-author">Наталья В.</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★☆</div>
+      <p class="review-text">«Заказывали сувенирную продукцию для корпоратива. Всё сделали вовремя и красиво. Коллеги были довольны.»</p>
+      <div class="review-author">Дамир А.</div>
+    </div>
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">«Отличная типография! Цены разумные, персонал приятный. Рекомендую всем, кто ищет печать в Астане.»</p>
+      <div class="review-author">Инна Р.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-visual reveal">
+      <div class="about-years">
+        <div class="about-years-num">10+</div>
+        <div class="about-years-label">лет работаем<br>в Астане</div>
+      </div>
+    </div>
+    <div>
+      <div class="section-label reveal">О нас</div>
+      <h2 class="section-title reveal">Print&<span style="color:var(--accent)">Service</span> — ваша типография в Астане</h2>
+      <div class="about-text reveal">
+        <p>Мы — команда профессионалов, которая уже более 10 лет помогает бизнесу и частным клиентам выглядеть достойно. Наша типография оснащена современным оборудованием, которое позволяет выполнять заказы любой сложности.</p>
+        <p>Работаем без выходных и принимаем срочные заказы. Если вам нужен результат сегодня — мы сделаем всё возможное, чтобы это произошло.</p>
+        <p>Наше главное отличие — ответственный подход и честное общение с клиентом. Вы всегда знаете, на каком этапе ваш заказ и когда он будет готов.</p>
+      </div>
+      <div style="margin-top:2rem;" class="reveal">
+        <a href="https://wa.me/77765482877" target="_blank" class="btn-primary">💬 Обсудить проект</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTS -->
+<section id="contacts">
+  <div class="contacts-inner">
+    <div>
+      <div class="section-label reveal">Контакты</div>
+      <h2 class="section-title reveal">Свяжитесь с нами</h2>
+      <p class="section-sub reveal">Отвечаем быстро — обычно в течение нескольких минут</p>
+
+      <div style="margin-top:2.5rem;">
+        <div class="contact-item reveal">
+          <span class="contact-icon">📞</span>
+          <div>
+            <div class="contact-label">Телефон</div>
+            <div class="contact-value"><a href="tel:+77765482877">+7 776 548-28-77</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <span class="contact-icon">💬</span>
+          <div>
+            <div class="contact-label">WhatsApp</div>
+            <div class="contact-value"><a href="https://wa.me/77765482877" target="_blank">+7 776 548-28-77</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <span class="contact-icon">📸</span>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-value"><a href="https://instagram.com/print8service" target="_blank">@print8service</a></div>
+          </div>
+        </div>
+        <div class="contact-item reveal">
+          <span class="contact-icon">📍</span>
+          <div>
+            <div class="contact-label">Адрес</div>
+            <div class="contact-value">Астана, ул. Туркестан 4</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:2.5rem;">
+        <h3 style="color:#fff; font-family:'Bebas Neue',sans-serif; font-size:1.8rem; margin-bottom:0.5rem;">Готовы заказать?</h3>
+        <p style="color:rgba(255,255,255,0.5); font-size:0.9rem; margin-bottom:2rem; line-height:1.6;">Напишите или позвоните — поможем выбрать лучшее решение и рассчитаем стоимость</p>
+        <div class="contact-btns">
+          <a href="tel:+77765482877" class="btn-contact-call">📞 Позвонить</a>
+          <a href="https://wa.me/77765482877?text=Здравствуйте! Хочу узнать подробности." target="_blank" class="btn-contact-wa">💬 Написать в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Print<span>&</span>Service</div>
+  <div class="footer-copy">© 2026 Print&Service. Астана</div>
+  <div class="footer-links">
+    <a href="tel:+77765482877">+7 776 548-28-77</a>
+    <a href="https://wa.me/77765482877" target="_blank">WhatsApp</a>
+    <a href="https://instagram.com/print8service" target="_blank">Instagram</a>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<a href="https://wa.me/77765482877?text=Здравствуйте!" target="_blank" class="float-wa" title="Написать в WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.858L0 24l6.278-1.504A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.882a9.853 9.853 0 01-5.022-1.374l-.36-.214-3.727.893.923-3.627-.235-.373A9.853 9.853 0 012.118 12C2.118 6.53 6.53 2.118 12 2.118S21.882 6.53 21.882 12 17.47 21.882 12 21.882z"/></svg>
+</a>
+
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Наверх">▲</button>
+
+<script>
+  // Mobile menu
+  function toggleMenu() {
+    const nav = document.getElementById('mobileNav');
+    nav.classList.toggle('open');
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Scroll top button
+  const scrollBtn = document.getElementById('scrollTop');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('show', window.scrollY > 400);
+  });
+
+  // Lightbox
+  function openLightbox(el) {
+    document.getElementById('lightbox').classList.add('open');
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+  }
+
+  // Close mobile nav on outside click
+  document.addEventListener('click', (e) => {
+    const nav = document.getElementById('mobileNav');
+    const burger = document.getElementById('burger');
+    if (!nav.contains(e.target) && !burger.contains(e.target)) {
+      nav.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
